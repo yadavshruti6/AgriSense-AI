@@ -4,7 +4,7 @@
 
 Built end-to-end by **Shruti Yadav** — from ML model training and REST API design to the React dashboard and ESP32 firmware.
 
-![Python](https://img.shields.io/badge/Python-3.11+-blue) ![Flask](https://img.shields.io/badge/Flask-3.1.1-black) ![React](https://img.shields.io/badge/React-19-61DAFB) ![MySQL](https://img.shields.io/badge/MySQL-8.0-orange) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E) ![ESP32](https://img.shields.io/badge/ESP32-IoT-green) ![License](https://img.shields.io/badge/License-MIT-yellow) ![Status](https://img.shields.io/badge/Status-Active-success) ![Tests](https://img.shields.io/badge/Tests-84%20passing-brightgreen)
+![Python](https://img.shields.io/badge/Python-3.11+-blue) ![Flask](https://img.shields.io/badge/Flask-3.1.1-black) ![React](https://img.shields.io/badge/React-19-61DAFB) ![MySQL](https://img.shields.io/badge/MySQL-8.0-orange) ![scikit--learn](https://img.shields.io/badge/scikit--learn-1.6.1-F7931E) ![ESP32](https://img.shields.io/badge/ESP32-IoT-green) ![License](https://img.shields.io/badge/License-MIT-yellow) ![Status](https://img.shields.io/badge/Status-Active-success) ![Tests](https://img.shields.io/badge/Tests-106%20tests-brightgreen)
 
 ---
 
@@ -12,23 +12,23 @@ Built end-to-end by **Shruti Yadav** — from ML model training and REST API des
 
 ### AI Prediction Dashboard
 
-![AgriSense AI Prediction Dashboard](./assests/dashboard-prediction.png)
+![AgriSense AI Prediction Dashboard](./assets/dashboard-prediction.png)
 
 ### Admin Dashboard
 
-![AgriSense Admin Dashboard](./assests/admin-dashboard.png)
+![AgriSense Admin Dashboard](./assets/admin-dashboard.png)
 
 ### Reports & Analytics
 
-![AgriSense Reports](./assests/reports.png)
+![AgriSense Reports](./assets/reports.png)
 
 ### Prediction History
 
-![AgriSense Prediction History](./assests/prediction-history.png)
+![AgriSense Prediction History](./assets/prediction-history.png)
 
 ### Settings
 
-![AgriSense Settings](./assests/settings.png)
+![AgriSense Settings](./assets/settings.png)
 
 
 ---
@@ -346,8 +346,16 @@ Firmware supports three modes — **Online** (live upload every N seconds), **Of
 | Smoke test | `test_api.py` | 1 | Ad-hoc |
 
 ```bash
-python -m backend.test_all -v
+# From the repo root. The tests import the Flask app, so the two secret
+# variables must be set (any value works for tests — never use these
+# values in production). The unit tests do not need a running MySQL.
+FLASK_SECRET_KEY=test-secret JWT_SECRET_KEY=test-secret \
+  python -m unittest discover -s backend -p "test_*.py" -v
 ```
+
+> Note: `python -m backend.test_all` does not work from the repo root
+> (the test modules import `app` as a top-level module). Run the tests
+> from `backend/` as shown above, or run `python backend/test_all.py -v`.
 
 Coverage spans health checks, auth flows, prediction edge cases, history filtering/pagination, dashboard stats, weather proxy failures, export generation, and graceful degradation when MySQL is unreachable (every DB-dependent route returns a clean `503` rather than crashing).
 
@@ -362,12 +370,14 @@ Coverage spans health checks, auth flows, prediction edge cases, history filteri
 | Model load time at startup | ~3 s for 10 `.pkl` files |
 | Frontend bundle size | ~250 KB (Vite production build) |
 
+_Indicative figures from development runs — not formal benchmarks; re-measure before quoting them._
+
 ---
 
 ## Roadmap
 
-- ✅ Core API, 10-model pipeline, MySQL schema, React dashboard, JWT auth, ESP32 firmware, Docker deployment, 84-test suite
-- 🚧 WebSocket live sensor streaming, i18n, PWA support, CI/CD via GitHub Actions
+- ✅ Core API, 10-model pipeline, MySQL schema, React dashboard, JWT auth, ESP32 firmware, Docker deployment, 106-test suite, CI test workflow (GitHub Actions)
+- 🚧 WebSocket live sensor streaming, i18n, PWA support
 - 📋 Satellite NDVI integration, drone-based pest detection, WhatsApp/SMS alerts, retraining pipeline
 
 ---
@@ -378,7 +388,7 @@ Coverage spans health checks, auth flows, prediction edge cases, history filteri
 B.Tech, IIIT Kota
 
 - College Email: [2023kuec2061@iiitkota.ac.in](mailto:2023kuec2061@iiitkota.ac.in)
-- Personal Email: [shrutiyadav7533@gmail.com](mailto:shrutiyadav7533@gmail.com)
+- Personal Email: [shrutiyadav7861@gmail.com](mailto:shrutiyadav7861@gmail.com)
 - LinkedIn: [linkedin.com/in/shruti-yadav-57108a2a3](https://linkedin.com/in/shruti-yadav-57108a2a3)
 - GitHub: [github.com/yadavshruti6](https://github.com/yadavshruti6)
 
