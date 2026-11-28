@@ -24,8 +24,24 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 MODEL_DIR = os.path.join(BASE_DIR, "..", "model")
 
 app = Flask(__name__)
-app.config["SECRET_KEY"] = os.getenv("FLASK_SECRET_KEY", "dev-secret-key")
-app.config["JWT_SECRET_KEY"] = os.getenv("JWT_SECRET_KEY", "dev-jwt-secret")
+# Secrets must come from the environment — never fall back to a public
+# default. A hardcoded fallback (e.g. "dev-jwt-secret") would let anyone
+# forge JWTs on any deployment where the variable is unset. Copy
+# .env.example to .env and set real random values (see README).
+FLASK_SECRET_KEY = os.getenv("FLASK_SECRET_KEY")
+if not FLASK_SECRET_KEY:
+    raise RuntimeError(
+        "FLASK_SECRET_KEY is not set. Copy .env.example to .env "
+        "and set a random secret key."
+    )
+JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
+if not JWT_SECRET_KEY:
+    raise RuntimeError(
+        "JWT_SECRET_KEY is not set. Copy .env.example to .env "
+        "and set a random secret key."
+    )
+app.config["SECRET_KEY"] = FLASK_SECRET_KEY
+app.config["JWT_SECRET_KEY"] = JWT_SECRET_KEY
 app.config["JWT_ACCESS_TOKEN_EXPIRES"] = 86400
 
 CORS(app)
