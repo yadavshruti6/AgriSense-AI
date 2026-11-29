@@ -273,12 +273,14 @@ def auth_me():
 
 @app.route("/weather/current", methods=["GET"])
 def weather_current():
-    if not OWM_API_KEY:
-        return jsonify({"success": False, "error": "OpenWeatherMap API key not configured"}), 503
+    # Validate params first: missing lat/lon is a client error (400) even
+    # when the server has no API key configured (which is a separate 503).
     lat = request.args.get("lat")
     lon = request.args.get("lon")
     if not lat or not lon:
         return jsonify({"success": False, "error": "lat and lon parameters required"}), 400
+    if not OWM_API_KEY:
+        return jsonify({"success": False, "error": "OpenWeatherMap API key not configured"}), 503
     try:
         resp = requests.get(
             f"https://api.openweathermap.org/data/2.5/weather",
@@ -292,12 +294,14 @@ def weather_current():
 
 @app.route("/weather/forecast", methods=["GET"])
 def weather_forecast():
-    if not OWM_API_KEY:
-        return jsonify({"success": False, "error": "OpenWeatherMap API key not configured"}), 503
+    # Validate params first: missing lat/lon is a client error (400) even
+    # when the server has no API key configured (which is a separate 503).
     lat = request.args.get("lat")
     lon = request.args.get("lon")
     if not lat or not lon:
         return jsonify({"success": False, "error": "lat and lon parameters required"}), 400
+    if not OWM_API_KEY:
+        return jsonify({"success": False, "error": "OpenWeatherMap API key not configured"}), 503
     try:
         resp = requests.get(
             f"https://api.openweathermap.org/data/2.5/forecast",
@@ -314,7 +318,9 @@ def weather_forecast():
 @app.route("/predict", methods=["POST"])
 def predict():
     try:
-        data = request.get_json()
+        # silent=True: empty/malformed body returns None (handled as 400 below)
+        # instead of raising BadRequest, which the except below would turn into 500.
+        data = request.get_json(silent=True)
         if data is None:
             return jsonify({"success": False, "error": "Request body must be JSON"}), 400
         missing = [f for f in REQUIRED_FIELDS if f not in data]
@@ -627,5 +633,5 @@ def export_excel():
 if __name__ == "__main__":
     host = os.getenv("SERVER_HOST", "0.0.0.0")
     port = int(os.getenv("SERVER_PORT", "5000"))
-    debug = os.getenv("FLASK_DEBUG", "true").lower() == "true"
+    debug = os.getenv("FLASK_DEBUG", "false").lower() == "true"
     app.run(host=host, port=port, debug=debug)
