@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AgriSense AI — Live Demo by Shruti Yadav</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0b1f14;color:#eafff1}main{max-width:980px;margin:auto;padding:32px 20px}h1{font-size:42px;margin:0}.badge{display:inline-block;background:#14532d;padding:6px 12px;border-radius:99px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:20px}.card{background:#123524;border:1px solid #1f5c3d;border-radius:16px;padding:18px}label{display:block;margin:12px 0 4px}input,select{width:100%;padding:10px;border-radius:8px;border:1px solid #2b7a4b;background:#0b1f14;color:#fff;box-sizing:border-box}button{background:#22c55e;border:0;padding:13px 22px;border-radius:10px;font-weight:700;cursor:pointer;margin-top:18px;width:100%}.out{font-size:20px;font-weight:700;color:#86efac}a{color:#86efac}.note{opacity:.85;line-height:1.6}</style></head>
+<body><main>
+<h1>🌾 AgriSense AI</h1>
+<div class="badge">Live interactive demo · Rule-based demo mode</div>
+<p class="note">Smart farming assistant by <b>Shruti Yadav</b> (B.Tech ECE, IIIT Kota '27). Enter field conditions to get irrigation, soil-health, heat-stress and fertiliser guidance.</p>
+<p class="note"><b>Honest note for reviewers:</b> this public demo runs transparent agronomy rules in your browser. The full project in the GitHub repo contains trained ML models (RandomForest) with a Flask backend; those model files are not loaded in this browser demo, so outputs here are rule-based guidance, not ML predictions.</p>
+<div class="grid">
+<section class="card"><h2>Field inputs</h2>
+<label>Crop</label><select id="crop"><option>Rice</option><option>Wheat</option><option>Maize</option><option>Cotton</option><option>Tomato</option></select>
+<label>Soil moisture (%)</label><input id="moisture" type="number" value="32">
+<label>Soil pH</label><input id="ph" type="number" step="0.1" value="6.5">
+<label>Temperature (°C)</label><input id="temp" type="number" value="31">
+<label>Rainfall last 7 days (mm)</label><input id="rain" type="number" value="18">
+<label>Humidity (%)</label><input id="humidity" type="number" value="62">
+<label>NDVI (0–1)</label><input id="ndvi" type="number" step="0.01" value="0.58">
+<button onclick="run()">Get recommendations</button></section>
+<section class="card"><h2>Recommendations</h2><div id="result"><p class="note">Press the button to analyse the sample field.</p></div></section>
+</div>
+<p class="note" style="margin-top:24px">Source code: <a href="https://github.com/yadavshruti6/AgriSense-AI">github.com/yadavshruti6/AgriSense-AI</a> · Portfolio: <a href="https://yadavshruti6.github.io/shruti-yadav-portfolio-site/">Shruti Yadav</a></p>
+</main><script>
+function run(){
+ const m=+moisture.value,ph=+document.getElementById('ph').value,t=+temp.value,r=+rain.value,h=+humidity.value,n=+ndvi.value,crop=document.getElementById('crop').value;
+ const irr=m<35&&r<25?"Start irrigation — soil is dry and recent rain is low.":m>65?"No irrigation needed — soil moisture is high.":"Monitor — moisture is in a safe range.";
+ const soil=ph>=6&&ph<=7.5&&n>=0.5?"Good — pH and vegetation index are healthy.":ph<5.5?"Acidic soil — consider lime application after a soil test.":ph>8?"Alkaline soil — consider gypsum/organic matter after a soil test.":"Moderate — improve organic matter and re-test.";
+ const heat=t>=38?"High heat stress — irrigate early morning/evening and mulch.":t>=33?"Moderate heat stress — watch wilting at midday.":"Low heat stress.";
+ const fert=n<0.4?"Nitrogen may be low (low NDVI) — confirm with soil test before applying urea.":"No urgent fertiliser signal from NDVI; follow the crop schedule.";
+ const disease=h>85&&t>25?"High humidity + warmth: scout leaves for fungal disease.":"Disease risk looks low from current humidity/temperature.";
+ result.innerHTML=`<p>💧 Irrigation<br><span class="out">${irr}</span></p><p>🌱 Soil health<br><span class="out">${soil}</span></p><p>☀️ Heat stress<br><span class="out">${heat}</span></p><p>🧪 Fertiliser<br><span class="out">${fert}</span></p><p>🍃 Disease watch (${crop})<br><span class="out">${disease}</span></p>`;
+}
+run();
+</script></body></html>
