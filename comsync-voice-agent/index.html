@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepTalk — Voice Interview Practice Agent</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+  <h1>🎙️ PrepTalk</h1>
+  <p class="sub">A voice agent that helps students practise job interviews out loud — built for Shruti Yadav's Comsync technical task.</p>
+
+  <label for="mode">Practice mode</label>
+  <select id="mode">
+    <option value="interview">Interview practice</option>
+    <option value="dsa">DSA / problem-solving talk-through</option>
+    <option value="hr">HR &amp; behavioural</option>
+  </select>
+
+  <div id="chat" aria-live="polite"></div>
+  <p id="status" class="status">Tap the mic and speak, or type below. Chrome/Edge recommended for voice input.</p>
+
+  <div class="row">
+    <button id="mic" type="button">🎤 Start speaking</button>
+    <button id="next" type="button">Next question →</button>
+    <button id="stop" type="button">⏹ Stop voice</button>
+  </div>
+
+  <form id="textForm" class="row">
+    <input id="textInput" type="text" placeholder="Type your answer here (text fallback)…" autocomplete="off">
+    <button type="submit">Send</button>
+  </form>
+
+  <details>
+    <summary>Try saying / typing</summary>
+    <ul>
+      <li>“Give me a question”</li>
+      <li>“Explain React hooks” / “What is a REST API?”</li>
+      <li>“I am nervous” — gets a calming tip</li>
+      <li>“How do I answer tell me about yourself?”</li>
+      <li>Answer a question, then say “feedback” for quick tips</li>
+    </ul>
+  </details>
+  <footer>Web Speech API (SpeechRecognition + SpeechSynthesis). No backend, no API keys — runs fully in your browser.</footer>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
